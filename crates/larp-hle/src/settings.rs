@@ -1249,6 +1249,13 @@ pub unsafe fn asking(manager: usize) {
             continue;
         };
         o.running = pick;
+        if o.def.key == "scaling_mode" {
+            // Also where the title takes no change (1/1 and the console
+            // default leave its block alike) and so runs no apply
+            // ([`applying`]): the scale is asked for here, and the frame
+            // reset follows (`larp_gpu::dlss` `render_frame_begins`).
+            larp_gpu::dlss::ask_own_scale(render_scale(o.def, o.written()));
+        }
         if o.def.target.in_block()
             && let Some(v) = pick.map(|i| o.def.choices[i].value).or(o.title)
         {
